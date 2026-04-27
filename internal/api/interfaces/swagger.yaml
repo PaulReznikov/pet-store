@@ -1,0 +1,80 @@
+openapi: 3.0.0
+servers:
+    - {}
+paths:
+    /api/v1/getBrandByID:
+        get:
+            tags:
+                - PetStoreApi
+            summary: Позволяет получить бренд по айди
+            description: Позволяет получить бренд по айди
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/requestPetStoreApiGetBrandByID'
+            responses:
+                "200":
+                    description: Successful operation
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/responsePetStoreApiGetBrandByID'
+    /api/v1/getBrands:
+        get:
+            tags:
+                - PetStoreApi
+            summary: Позволяет получить список брендов
+            description: Позволяет получить список брендов
+            responses:
+                "200":
+                    description: Successful operation
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/responsePetStoreApiGetBrands'
+components:
+    schemas:
+        models.Brand:
+            type: object
+            properties:
+                id:
+                    type: number
+                    format: int
+                image_url:
+                    type: string
+                name:
+                    type: string
+        requestPetStoreApiGetBrandByID:
+            type: object
+            required:
+                - brandID
+            properties:
+                brandID:
+                    type: number
+                    format: int
+            description: Позволяет получить бренд по айди
+        requestPetStoreApiGetBrands:
+            type: object
+        responsePetStoreApiGetBrandByID:
+            type: object
+            required:
+                - brands
+            properties:
+                brands:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/models.Brand'
+                    nullable: true
+            description: Позволяет получить бренд по айди
+        responsePetStoreApiGetBrands:
+            type: object
+            required:
+                - brands
+            properties:
+                brands:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/models.Brand'
+                    nullable: true
+            description: Позволяет получить список брендов

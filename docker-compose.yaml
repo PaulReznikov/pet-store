@@ -1,5 +1,5 @@
 # @format
-
+name: ${PROJECT_NAME}
 services:
   db:
     image: postgres:18.1-bookworm
