@@ -42,7 +42,6 @@ linters:
       - comments
       - std-error-handling
       - common-false-positives
-    
     rules:
       - path: (.+)_test\.go
         linters:
@@ -57,14 +56,13 @@ formatters:
     - goimports
     - gci
     - golines
-
   settings:
-    gci: 
-      custom-order: true
-      sections: 
+    gci:
+      sections:
         - standard
         - default
         - prefix(github.com/PaulReznikov/pet-store)
+      custom-order: true
     gofmt:
       rewrite-rules:
         - pattern: 'interface{}'
@@ -72,4 +70,5 @@ formatters:
     golines:
       max-len: 120
     goimports:
-      local-prefixes: github.com/PaulReznikov/pet-store
+      local-prefixes:
+        - github.com/PaulReznikov/pet-store
